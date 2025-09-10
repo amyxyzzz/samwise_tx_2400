@@ -34,6 +34,10 @@ SX128x_Linux::SX128x_Linux(const std::string &spi_dev_path, uint16_t gpio_dev_nu
 		RxEn = RadioGpio.line(pin_cfg.rx_en, GPIO::LineMode::Output, 0, "SX128x RXEN");
 	}
 
+    if (pin_config.tcxo >= 0) {
+    	TCXO = RadioGpio.line(pin_cfg.tcxo, GPIO::LineMode::Output, 1, "SX128x TCXO_EN");
+	}
+
 	int i = 1;
 	for (auto it : {pin_config.dio1, pin_config.dio2, pin_config.dio3}) {
 		std::string label = "SX128x DIO";
